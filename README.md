@@ -1,54 +1,91 @@
 # EnhancedTextSelectionMenu
 
-一个 Tampermonkey / Violentmonkey 用户脚本。选中文本后可直接搜索、复制、识别链接、搜图或翻译。
+> A single-file Tampermonkey / Violentmonkey userscript that adds search, copy, open-link, image-search and translate actions to the text you select.
 
-## 安装
+[![check](https://github.com/LceAn/EnhancedTextSelectionMenu/actions/workflows/check.yml/badge.svg)](https://github.com/LceAn/EnhancedTextSelectionMenu/actions/workflows/check.yml)
+[![Userscript](https://img.shields.io/badge/userscript-Tampermonkey%20%7C%20Violentmonkey-orange.svg)](ETSMenu_v1.1.1.user.js)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-1. 安装 Tampermonkey 或 Violentmonkey。
-2. 新建用户脚本。
-3. 将 `ETSMenu_v1.1.1.user.js` 的内容粘贴并保存。
+English · [简体中文](README.zh-CN.md)
 
-脚本匹配 HTTP 和 HTTPS 页面。搜索引擎可在用户脚本管理器的“搜索引擎设置”菜单中切换。
+EnhancedTextSelectionMenu (ETSMenu) is a browser userscript for everyday reading and research. Select a piece of text on any page and a small menu appears with the most common follow-up actions, so you do not need to copy the text, open a new tab and paste it manually. The script is a single dependency-free `.user.js` file; installing it means pasting one file into your userscript manager. The on-page interface is in Chinese and targets Chinese-reading users, with a choice of Baidu, Bing or Google as the search engine.
 
-## 1.2.0 维护更新
+## Features
 
-- 修复设置窗口中重置搜索引擎会修改常量并报错的问题。
-- 搜索词统一进行 URL 编码。
-- 默认使用 HTTPS 打开识别到的域名。
-- 补齐 `GM_deleteValue` 权限并减少重复匹配规则。
-- 外部页面使用 `noopener,noreferrer` 打开。
+- Fixed-position popup menu (top-left area of the viewport) appears after you select text; it closes when you click elsewhere.
+- **Search** the selected text with the configured search engine (Baidu by default; Bing and Google selectable in settings). The search term is URL-encoded.
+- **Copy** the selection to the clipboard through `GM_setClipboard` and show a short confirmation toast.
+- **Open link**: detects `http(s)://` URLs, `www.` hostnames and bare domains with common TLDs (`.com`, `.cn`, `.org`, `.net`, `.info`, `.tv`, `.cc`, `.gov`, `.edu`); domains without a scheme are opened over `https://`. Shows a message when no link is found.
+- **Image search** the selection on Google Images (opens the Google Images home page when the selection is empty).
+- **Translate** the selection with Google Translate, source language auto-detected, target Simplified Chinese.
+- Search engine setting stored through the userscript manager (`GM_setValue` / `GM_deleteValue`), with save and reset buttons.
+- Opens external pages in a new tab with `noopener,noreferrer`.
+- Runs at `document-end` on all `http://` and `https://` pages.
 
-## 校验
+## Quick Start
+
+1. Install Tampermonkey or Violentmonkey in your browser.
+2. Create a new userscript.
+3. Paste the full contents of `ETSMenu_v1.1.1.user.js` into the editor and save.
+4. Select some text on any HTTP or HTTPS page; the menu appears near the top-left of the page.
+
+The userscript requests the grants `GM_setValue`, `GM_getValue`, `GM_deleteValue`, `GM_setClipboard` and `GM_registerMenuCommand`. Your userscript manager will ask you to allow them on first install.
+
+## Usage
+
+### Menu actions
+
+| Action | What it does |
+| --- | --- |
+| 搜索 (Search) | Opens the current search engine with the URL-encoded selection |
+| 复制 (Copy) | Copies the selection with `GM_setClipboard` and shows "已复制" |
+| 打开链接 (Open link) | Extracts the first URL or domain from the selection and opens it (HTTPS by default) |
+| 搜图 (Image search) | Opens a Google Images search for the selection, or `https://www.google.com/imghp` if empty |
+| 翻译 (Translate) | Opens Google Translate with the selection, auto-detected source, target `zh-CN` |
+
+The menu is anchored at a fixed position (top 55 px, left 20 px) instead of following the mouse pointer; it appears only when the selection is not empty.
+
+### Search engine settings
+
+Open your userscript manager's commands for this script and choose **搜索引擎设置** (search engine settings). A panel lets you pick the engine, then save (`GM_setValue` under the key `SearchAddress`), reset (`GM_deleteValue`, which restores the default) or close it.
+
+| Engine | Search URL prefix |
+| --- | --- |
+| 百度 (Baidu) | `https://www.baidu.com/s?wd=` — default |
+| 必应 (Bing) | `https://www.bing.com/search?q=` |
+| 谷歌 (Google) | `https://www.google.com/search?q=` |
+
+The second manager command, **作者主页**, opens the author's site (`https://www.lcean.com`) in a new tab.
+
+## Project Structure
+
+```text
+EnhancedTextSelectionMenu/
+├── ETSMenu_v1.1.1.user.js      # the userscript (metadata @version 1.2.0)
+├── .github/workflows/check.yml # CI: node --check
+├── CHANGELOG.md
+├── ROADMAP.md
+├── LICENSE
+└── README.md / README.zh-CN.md
+```
+
+## Development
 
 ```bash
 node --check ETSMenu_v1.1.1.user.js
 ```
 
----
+GitHub Actions runs the same syntax check with Node.js 22 on every push and pull request. There is no build step and there are no automated behavioral tests; to test a change, reload the script in your userscript manager and try it on a normal web page.
 
-## 仓库结构
+### Versioning note
 
-- `.github/`
-- `ETSMenu_v1.1.1.user.js`
-- `README.md`
+The file name keeps `v1.1.1` for continuity with the first published release (2024-05-06), while the metadata block inside the script declares `@version 1.2.0` and the file contains the 1.2.0 maintenance fixes (URL-encoding of search terms, HTTPS for detected domains, `GM_deleteValue` for reset, `noopener,noreferrer`, consolidated `@match` rules). See [CHANGELOG.md](CHANGELOG.md) for details.
 
-<!-- repo-readme-standard:v1 -->
-## 仓库维护信息
+## Documentation
 
-- 项目类型：产品/工具
-- 当前状态：本轮已整理（2026-07-28）
-- 可见性：public
-- 维护节奏：每月只选 1-2 个小更新
-- 相关仓库：无已确认的重复仓库关系；如需合并请先核对功能边界。
-- 维护边界：普通文档和代码更新可直接提交；归档、删除、历史重写或强制推送需单独确认。
+- [CHANGELOG.md](CHANGELOG.md) — release and maintenance history (in Chinese)
+- [ROADMAP.md](ROADMAP.md) — planned work (in Chinese)
 
-## 许可
+## License
 
-当前仓库未检测到根目录 `LICENSE`；使用或再分发前请先确认来源与许可边界。
-
----
-
-## 文档
-
-- [CHANGELOG.md](CHANGELOG.md) — 更新日志
-- [ROADMAP.md](ROADMAP.md) — 未来更新计划
+MIT — see [LICENSE](LICENSE).

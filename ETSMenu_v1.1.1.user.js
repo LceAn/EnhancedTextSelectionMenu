@@ -12,7 +12,7 @@
 // @grant        GM_deleteValue
 // @grant        GM_setClipboard
 // @grant        GM_registerMenuCommand
-// @license      GPL-3.0
+// @license      MIT
 // ==/UserScript==
 
 (function () {
