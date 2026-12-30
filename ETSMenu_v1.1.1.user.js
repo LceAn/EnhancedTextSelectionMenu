@@ -30,6 +30,13 @@
         window.open(url, '_blank', 'noopener,noreferrer');
     }
 
+    let menuSelection = '';
+
+    function closeMenu() {
+        menuSelection = '';
+        menu.style.display = 'none';
+    }
+
     function selectedText() {
         return window.getSelection().toString().trim();
     }
@@ -92,8 +99,9 @@
         button.addEventListener('click', (event) => {
             event.preventDefault();
             event.stopPropagation();
-            action(selectedText());
-            menu.style.display = 'none';
+            const text = menuSelection;
+            closeMenu();
+            if (text) action(text);
         });
         menu.appendChild(button);
     }
@@ -170,9 +178,13 @@
 
     document.addEventListener('mouseup', (event) => {
         if (menu.contains(event.target)) return;
-        menu.style.display = selectedText() ? 'block' : 'none';
+        menuSelection = selectedText();
+        menu.style.display = menuSelection ? 'block' : 'none';
     });
     document.addEventListener('mousedown', (event) => {
-        if (!menu.contains(event.target)) menu.style.display = 'none';
+        if (!menu.contains(event.target)) closeMenu();
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeMenu();
     });
 })();

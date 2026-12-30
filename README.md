@@ -45,6 +45,8 @@ The userscript requests the grants `GM_setValue`, `GM_getValue`, `GM_deleteValue
 
 The menu is anchored at a fixed position (top 55 px, left 20 px) instead of following the mouse pointer; it appears only when the selection is not empty.
 
+The menu remembers the selected text while it is open, so a focus change cannot empty a copy action. Press `Esc`, click elsewhere or choose an action to clear the saved selection.
+
 ### Search engine settings
 
 Open your userscript manager's commands for this script and choose **搜索引擎设置** (search engine settings). A panel lets you pick the engine, then save (`GM_setValue` under the key `SearchAddress`), reset (`GM_deleteValue`, which restores the default) or close it.
@@ -75,7 +77,7 @@ EnhancedTextSelectionMenu/
 node --check ETSMenu_v1.1.1.user.js
 ```
 
-GitHub Actions runs the same syntax check with Node.js 22 on every push and pull request. There is no build step and there are no automated behavioral tests; to test a change, reload the script in your userscript manager and try it on a normal web page.
+GitHub Actions also runs `node --test` to check selection loss and dismissal with Escape.
 
 ### Versioning note
 

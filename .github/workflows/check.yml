@@ -13,3 +13,4 @@ jobs:
         with:
           node-version: "22"
       - run: node --check ETSMenu_v1.1.1.user.js
+      - run: node --test

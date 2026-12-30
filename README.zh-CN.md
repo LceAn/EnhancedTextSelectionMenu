@@ -45,6 +45,8 @@ EnhancedTextSelectionMenu（ETSMenu）是一个面向日常阅读和资料查找
 
 菜单固定在页面的一个位置（距顶部 55 px、距左侧 20 px），不跟随鼠标；只有选中内容非空时才会出现。
 
+菜单打开时暂存这次选中的文字，点击按钮导致页面清空选区时仍可复制。按 `Esc`、点击菜单外或执行操作都会清除暂存内容。
+
 ### 搜索引擎设置
 
 在用户脚本管理器中找到本脚本的菜单命令，选择**搜索引擎设置**。在弹出的面板中选择搜索引擎后，可以保存（以 `SearchAddress` 为键写入 `GM_setValue`）、重置（`GM_deleteValue`，恢复默认值）或关闭。
@@ -75,7 +77,7 @@ EnhancedTextSelectionMenu/
 node --check ETSMenu_v1.1.1.user.js
 ```
 
-GitHub Actions 会在每次 push 和 PR 时用 Node.js 22 执行同样的语法检查。项目没有构建步骤，也没有自动化行为测试；改完代码后在用户脚本管理器中重新加载脚本，再到普通网页上手动验证即可。
+GitHub Actions 还会运行 `node --test`，覆盖选区丢失和 Esc 关闭菜单。
 
 ### 版本说明
 
